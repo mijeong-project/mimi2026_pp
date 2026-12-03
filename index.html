@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> 미정 | Portfolio</title>
+  <script>
+    /* 저장된 테마 → 없으면 컴퓨터 설정을 따라감 (화면 깜빡임 방지용으로 맨 위에 둠) */
+    (function () {
+      var t; try { t = localStorage.getItem('theme'); } catch (e) { }
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="desktop" id="desktop">
+    <div class="window" id="win">
+
+      <!-- 윈도우 상단바 -->
+      <div class="titlebar" id="titlebar">
+        <div class="title"><span class="app-ico"></span><span> 미정 — Portfolio</span></div>
+        <div class="ctrls">
+          <button id="btnMin" aria-label="최소화"><svg viewBox="0 0 10 10">
+              <path d="M0 5h10" />
+            </svg></button>
+          <button id="btnMax" aria-label="최대화 / 이전 크기">
+            <svg class="i-max" viewBox="0 0 10 10">
+              <rect x=".5" y=".5" width="9" height="9" />
+            </svg>
+            <svg class="i-restore" viewBox="0 0 10 10">
+              <path d="M2.5 2.5V.5h7v7h-2M.5 2.5h7v7h-7z" />
+            </svg>
+          </button>
+          <button id="btnClose" class="close" aria-label="닫기"><svg viewBox="0 0 10 10">
+              <path d="M0 0l10 10M10 0L0 10" />
+            </svg></button>
+        </div>
+      </div>
+
+      <div class="win-body" id="winBody">
+
+        <header class="nav">
+          <a class="logo" href="#top">미정</a>
+          <nav>
+            <!-- <a href="#works">Works</a> -->
+            <a href="#landing">Landing</a>
+            <a href="#cardnews">Card News</a>
+            <a href="#career">Career</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
+
+        <main id="top">
+
+          <!-- 소개 / 자격증 / 스킬 -->
+          <section class="bento">
+            <article class="card welcome">
+              <span class="tag">Welcome</span>
+              <div class="intro">
+                <div class="avatar ph" role="img" aria-label="프로필 사진 (임시)"></div>
+                <div>
+                  <h1>안녕하세요, 임미정입니다.</h1>
+                  <p> 
+                  <div class="br"></div>
+                  안녕하세요, 더바디 성형외과 디자인팀에 지원하는 임미정입니다. <br>
+                  실무 경력은 길지 않으나 빠른 습득력을 바탕으로 업무를 빠르게 익히고, <br> 
+                  배움에 주저하지 않는 태도로 병원의 업무 효율을 높이는 데 기여하겠습니다. <br><br>
+                  <p>* 본 포트폴리오는 귀원 지원을 위해 임의로 기획·제작된 작업물로, 이해를 돕기 위해 귀원의 병원명을 가상으로 적용하였습니다.</p>
+                  </p>
+                </div>
+              </div>
+              <button class="mail" data-copy="your@email.com">
+                <span>alwjd6405@naver.com</span><em>복사</em>
+              </button>
+            </article>
+
+            <article class="card certs">
+              <span class="tag">Certificates</span>
+              <ul class="rows">
+                <li><b>JLPT N3</b><span>일본어능력시험 · 2024.08</span></li>
+                <li><b>GTQ 1급</b><span>그래픽기술자격 · 2024.12</span></li>
+                <li><b>컴퓨터그래픽스 자격증</b><span> 2024.12</span></li>
+              </ul>
+            </article>
+
+            <article class="card skills">
+              <span class="tag">Skills</span>
+              <div class="pills">
+                <span class="pill">Figma</span>
+                <span class="pill">VS Code</span>
+                <span class="pill">Photoshop</span>
+                <span class="pill">Illustrator</span>
+                <span class="pill">생성형 AI</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- 웹사이트 2개 -->
+          <!-- <section class="section" id="works">
+    <h2>Works</h2>
+    <div class="two">
+      <a class="site" href="https://example.com" target="_blank" rel="noopener">
+        <div class="thumb ph c1"></div>
+        <div class="meta"><b>웹사이트 이름 1</b><span>한 줄 설명 · 사이트 보러가기 ↗</span></div>
+      </a>
+      <a class="site" href="https://example.com" target="_blank" rel="noopener">
+        <div class="thumb ph c2"></div>
+        <div class="meta"><b>웹사이트 이름 2</b><span>한 줄 설명 · 사이트 보러가기 ↗</span></div>
+      </a>
+    </div>
+  </section> -->
+
+          <!-- 랜딩 페이지 -->
+          <section class="section" id="landing">
+            <h2>Landing Pages</h2>
+            <!--
+      ▼ 랜딩 이미지 넣는 법 (둘 중 하나)
+      1) 버튼 안에 <img src="images/landing01.jpg" alt=""> 넣기 (클래스 c1 같은 건 지워주세요)  ← 추천, 클래스 필요 없음
+      2) CSS에 .landing01{background-image:url(images/landing01.jpg)} 만들고 class="shot landing01" 로 쓰기
+      썸네일은 긴 이미지의 맨 위부터 보이고, 클릭하면 팝업에서 끝까지 스크롤해서 볼 수 있어요.
+    -->
+            <div class="grid">
+              <button class="shot c1" data-title="Landing 01">
+                <img src="./img/lending01.png" alt="mint_line">
+                <span class="cap"> 민트실 상세페이지 </span>
+              </button>
+              <button class="shot c2" data-title="Landing 02">
+                <img src="./img/lenging02.png" alt="Hip_filler">
+                <span class="cap">힙필러 상세페이지</span>
+              </button>
+              <button class="shot c3" data-title="Landing 03">
+                <img src="./img/lenging03.png" alt="lending">
+                <span class="cap">가슴수술 상세페이지</span></button>
+              <button class="shot c4" data-title="Landing 04">
+                <img src="./img/lending04.png" alt="">
+                <span class="cap">웹용 랜딩페이지</span></button>
+              <button class="shot c5" data-title="Landing 05">
+                <img src="./img/lending05.png" alt="">
+                <span class="cap">웹용 랜딩페이지</span></button>
+              <button class="shot c6" data-title="Landing 06">
+                <img src="./img/lending06.png" alt="">
+                <span class="cap">웹용 랜딩페이지</span></button>
+            </div>
+          </section>
+
+          <!-- 카드뉴스 -->
+          <section class="section" id="cardnews">
+            <h2>Card News</h2>
+            <!--
+      ▼ 카드뉴스 넣는 법 (4:5 비율 권장)
+      · 한 세트 = <div class="news"> 하나. 안의 .slide 버튼이 1개면 이벤트 홍보물(1장), 2개 이상이면 좌우 버튼이 자동으로 생겨요.
+      · 이미지는 .slide 안에 <img src="images/news01-1.jpg" alt=""> 를 넣으면 됩니다. (랜딩과 같이 CSS background-image 도 가능)
+    -->
+            <div class="rail" tabindex="0" aria-label="카드뉴스 가로 스크롤">
+              <div class="news">
+                <div class="track">
+                  <button class="slide c3" data-title="카드뉴스 01 1/2">
+                    <img src="./img/card01-01.png" alt="card01">
+                    <span class="cap">01 · 1/5</span></button>
+                  <button class="slide c6" data-title="카드뉴스 01 2/2">
+                    <img src="./img/card01-02.png" alt="">
+                    <span class="cap">01 · 2/5</span></button>
+                  <button class="slide c3" data-title="카드뉴스 01 1/2">
+                    <img src="./img/card01-03.png" alt="card01">
+                    <span class="cap">01 · 3/5</span></button>
+                  <button class="slide c6" data-title="카드뉴스 01 2/2">
+                    <img src="./img/card01-04.png" alt="">
+                    <span class="cap">01 · 4/5</span></button>
+                  <button class="slide c6" data-title="카드뉴스 01 2/2">
+                    <img src="./img/card01-05.png" alt="">
+                    <span class="cap">01 · 5/5</span></button>
+                </div>
+              </div>
+              <div class="news">
+                <div class="track">
+                  <button class="slide c3" data-title="카드뉴스 01 1/2">
+                    <img src="./img/00_Thumnail.png" alt="card01">
+                    <span class="cap">01 · 1/5</span></button>
+                  <button class="slide c6" data-title="카드뉴스 01 2/2">
+                    <img src="./img/content_01.png" alt="">
+                    <span class="cap">01 · 2/5</span></button>
+                  <button class="slide c3" data-title="카드뉴스 01 1/2">
+                    <img src="./img/content_02.png" alt="card01">
+                    <span class="cap">01 · 3/5</span></button>
+                  <button class="slide c6" data-title="카드뉴스 01 2/2">
+                    <img src="./img/content_03.png" alt="">
+                    <span class="cap">01 · 4/5</span></button>
+                  <button class="slide c6" data-title="카드뉴스 01 2/2">
+                    <img src="./img/content_04.png" alt="">
+                    <span class="cap">01 · 4/5</span></button>
+
+                </div>
+              </div>
+              <div class="news">
+                <div class="track">
+                  <button class="slide c4" data-title="카드뉴스 03 1/2">
+                    <img src="./img/card02-01.png" alt="cardnews">
+                    <span class="cap">03 · 1/2</span></button>
+                  <button class="slide c2" data-title="카드뉴스 03 2/2">
+                    <img src="./img/card02-02.png" alt="">
+                    <span class="cap">03 · 2/2</span></button>
+                </div>
+              </div>
+
+              <div class="news">
+                <div class="track">
+                  <button class="slide c3" data-title="카드뉴스 01 1/4">
+                    <img src="./img/card03-01.png" alt="card01">
+                    <span class="cap">01 · 1/4</span></button>
+                  <button class="slide c6" data-title="카드뉴스 01 2/4">
+                    <img src="./img/card03-02.png" alt="">
+                    <span class="cap">01 · 2/4</span></button>
+                  <button class="slide c3" data-title="카드뉴스 01 3/4">
+                    <img src="./img/card03-03.png" alt="card01">
+                    <span class="cap">01 · 3/4</span></button>
+                  <button class="slide c6" data-title="카드뉴스 01 4/4">
+                    <img src="./img/card03-04.png" alt="">
+                    <span class="cap">01 · 4/4</span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 이력 -->
+          <section class="section" id="career">
+            <h2>Career</h2>
+            <ol class="timeline">
+              <li>
+                <div class="when">2025.06 – 현재
+                </div>
+                <div class="what">
+                  <h3> 타카플레아카페 <small> 지점장 </small></h3>
+                  <ul>
+                    <li> 매장 내 필요한 서류 작업 및 홍보물 제작</li>
+                    <li>SNS 마케팅</li>
+                    <li>매장 관리 및 카운터 업무</li>
+                    <li>재고 관리 및 물건 발주</li>
+                    <li>AR 출퇴근 및 스케쥴 관리</li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="when">2025.03 – 2025.05
+                  <p>퇴직사유 : 디자인팀 폐쇄</p>
+                </div>
+                <div class="what">
+                  <h3> 클로바마케팅 <small> 디자인팀 주임 </small></h3>
+                  <ul>
+                    <li> 피그마를 이용한 홈페이지 시안 제작
+                    <li>VS CODE를 이용한 홈페이지 및 랜딩 페이지 제작 (html,css,js)</li>
+                    <li>SNS용 카드뉴스 제작</li>
+                    <li>마케팅용 디자인물 제작</li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <div class="when"> 2023.01 – 2024.07
+                  <p>퇴직사유 : 업직종 변경 </p>
+                </div>
+                <div class="what">
+                  <h3> 히어로플레이파크 <small> 부점장 </small></h3>
+                  <ul>
+                    <li>매장 내 필요한 서류 및 디자인 작업</li>
+                    <li>매장 관리 및 직원 교육, 관리</li>
+                    <li>주말 및 공휴일 진행 하는 이벤트 구안 및 홍보물 제작</li>
+                    <li>키즈카페 내 위치한 실내 동물원 관리 ( 청결 및 재고 관리 , 동물들 상태 확인 )</li>
+                    <li>손님 응대 및 컴플레인 응대</li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- 연락 -->
+          <section class="section contact card" id="contact">
+            <h2>함께 일해요</h2>
+            <p>작업 문의는 메일로 편하게 연락주세요.</p>
+            <button class="mail big" data-copy="your@email.com">
+              <span>alwjd6405@naver.com</span><em>복사</em>
+            </button>
+            <!-- <div class="links">
+      <a href="#" target="_blank" rel="noopener">Behance</a>
+      <a href="#" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" target="_blank" rel="noopener">Notion</a>
+    </div> -->
+          </section>
+
+        </main>
+
+        <footer>© 2026 임미정. All rights reserved.</footer>
+
+      </div><!-- /win-body -->
+    </div><!-- /window -->
+  </div><!-- /desktop -->
+
+  <!-- 작업표시줄 -->
+  <div class="taskbar">
+    <button class="task-app" id="taskApp"><span class="app-ico"></span>Portfolio</button>
+    <div class="tray">
+      <button class="theme-btn" id="btnTheme" aria-label="다크 모드 전환" title="다크 모드">
+        <svg class="i-moon" viewBox="0 0 24 24">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+        </svg>
+        <svg class="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </svg>
+      </button>
+      <span class="clock" id="clock"></span>
+    </div>
+  </div>
+
+  <!-- 이미지 확대 팝업 -->
+  <div class="lightbox" id="lb" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="닫기"><svg viewBox="0 0 10 10">
+        <path d="M0 0l10 10M10 0L0 10" />
+      </svg></button>
+    <button class="lb-arr lb-prev" id="lbPrev" aria-label="이전 장" hidden>‹</button>
+    <div class="lb-stage" id="lbStage" role="dialog" aria-modal="true" aria-label="이미지 확대"></div>
+    <button class="lb-arr lb-next" id="lbNext" aria-label="다음 장" hidden>›</button>
+    <div class="lb-count" id="lbCount" hidden></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const toast = $('toast'); let tt;
+    function say(msg) {
+      toast.textContent = msg; toast.classList.add('show');
+      clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    /* 이메일 복사 */
+    document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); }
+      catch {
+        const t = document.createElement('textarea'); t.value = b.dataset.copy;
+        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      say('이메일이 복사되었습니다');
+    }));
+
+    /* 창 버튼: 최소화 / 최대화 / 닫기 */
+    const desktop = $('desktop'), win = $('win');
+    const toggleMax = () => desktop.classList.toggle('max');
+    const toggleMin = () => win.classList.toggle('min');
+    $('btnMax').onclick = toggleMax;
+    $('titlebar').addEventListener('dblclick', e => { if (!e.target.closest('.ctrls')) toggleMax(); });
+    $('btnMin').onclick = toggleMin;
+    $('taskApp').onclick = toggleMin;
+    $('btnClose').onclick = () => say('이 창은 닫을 수 없어요 :)');
+
+    /* 다크 모드 전환 (작업표시줄 달/해 버튼) */
+    $('btnTheme').onclick = () => {
+      const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem('theme', t); } catch (e) { }
+    };
+
+    /* 작업표시줄 시계 */
+    const tick = () => $('clock').textContent = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+    tick(); setInterval(tick, 30000);
+
+    /* 카드뉴스: 2장 이상인 세트에만 좌우 버튼 + 점 표시 */
+    document.querySelectorAll('.news').forEach(news => {
+      const track = news.querySelector('.track'), n = track.children.length;
+      if (n < 2) return;
+      const mk = (cls, label, txt) => {
+        const b = document.createElement('button');
+        b.className = 'arr ' + cls; b.setAttribute('aria-label', label); b.textContent = txt; return b;
+      };
+      const prev = mk('prev', '이전 장', '‹'), next = mk('next', '다음 장', '›');
+      const dots = document.createElement('div'); dots.className = 'dots'; dots.innerHTML = '<i></i>'.repeat(n);
+      news.append(prev, next, dots);
+      const sync = () => {
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        prev.disabled = i === 0; next.disabled = i === n - 1;
+        [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+      };
+      prev.onclick = () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+      next.onclick = () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+      track.addEventListener('scroll', sync); sync();
+    });
+
+    /* 이미지 확대 팝업 (랜딩 / 카드뉴스) */
+    const lb = $('lb'), stage = $('lbStage'), count = $('lbCount');
+    let items = [], cur = 0, opener, setTrack;
+
+    /* 이미지 주소 찾기: <img> → data-src → CSS background-image 순서 (클래스 이름은 상관없음) */
+    function imgOf(el) {
+      const img = el.querySelector('img');
+      if (img) return img.currentSrc || img.src;
+      if (el.dataset.src) return el.dataset.src;
+      const m = getComputedStyle(el).backgroundImage.match(/url\(["']?(.*?)["']?\)/);
+      return m ? m[1] : null;
+    }
+
+    function show(i) {
+      cur = Math.min(Math.max(i, 0), items.length - 1);
+      const el = items[cur], mode = setTrack ? 'fit' : 'scroll', src = imgOf(el), bg = getComputedStyle(el).backgroundColor;
+      stage.innerHTML = ''; stage.removeAttribute('style'); stage.className = 'lb-stage ' + mode;
+      if (src) { const img = new Image(); img.src = src; img.alt = el.dataset.title || ''; stage.appendChild(img); }
+      else if (mode === 'scroll') {                       /* 이미지 없을 때 임시 화면 */
+        const d = document.createElement('div'); d.className = 'lb-tall';
+        d.style.backgroundColor = bg; d.textContent = el.dataset.title; stage.appendChild(d);
+      } else {
+        stage.classList.add('lb-ph'); stage.style.aspectRatio = '4/5'; stage.style.width = 'min(92vw, 64vh)';
+        stage.style.backgroundColor = bg; stage.textContent = el.dataset.title;
+      }
+      const multi = items.length > 1;
+      $('lbPrev').hidden = $('lbNext').hidden = count.hidden = !multi;
+      $('lbPrev').disabled = cur === 0; $('lbNext').disabled = cur === items.length - 1;
+      count.textContent = (cur + 1) + ' / ' + items.length;
+    }
+    function openLb(btn) {
+      opener = btn; setTrack = btn.closest('.track');
+      items = setTrack ? [...setTrack.children] : [btn];   /* 카드뉴스는 같은 세트의 장들을 함께 */
+      lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+      show(items.indexOf(btn)); $('lbClose').focus();
+    }
+    function closeLb() {
+      if (setTrack) setTrack.scrollTo({ left: cur * setTrack.clientWidth, behavior: 'instant' }); /* 본 장으로 썸네일 맞추기 */
+      lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+      opener && opener.focus({ preventScroll: true });
+    }
+    document.querySelectorAll('.shot, .slide').forEach(b => b.addEventListener('click', () => openLb(b)));
+    $('lbClose').onclick = closeLb;
+    $('lbPrev').onclick = () => show(cur - 1);
+    $('lbNext').onclick = () => show(cur + 1);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });   /* 이미지 밖 클릭 시 닫기 */
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+  </script>
+</body>
+
+</html>
